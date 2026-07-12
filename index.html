@@ -1,44 +1,434 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Menu - AU 114</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AU 114 - Menu</title>
+<style>
 
-    <style>
-        *{
-            margin:0;
-            padding:0;
-            box-sizing:border-box;
-        }
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
 
-        html,body{
-            width:100%;
-            height:100%;
-            background:#111;
-            overflow:auto;
-        }
+body{
+    background:#1a1a1a;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    color:#f0f0f0;
+    overflow:hidden;
+}
 
-        body{
-            display:flex;
-            justify-content:center;
-            align-items:flex-start;
-        }
+/* Header */
+header{
+    background:#0d0d0d;
+    border-bottom:1px solid #333;
+    padding:15px 20px;
+    position:relative;
+    z-index:10;
+    box-shadow:0 2px 8px rgba(0,0,0,0.3);
+}
 
-        img{
-            width:100%;
-            max-width:1600px;
-            height:auto;
-            display:block;
-            user-select:none;
-            -webkit-user-drag:none;
-        }
-    </style>
+.header-content{
+    max-width:1400px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:15px;
+}
+
+.brand h1{
+    font-size:32px;
+    color:#d4af37;
+    letter-spacing:6px;
+    font-weight:300;
+    white-space:nowrap;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:14px;
+}
+
+.brand-logo{
+    width:56px;
+    height:56px;
+    object-fit:contain;
+    flex:0 0 auto;
+}
+
+.brand .subtitle{
+    font-size:12px;
+    color:#d4af37;
+    letter-spacing:2px;
+    font-weight:300;
+    margin-top:2px;
+    opacity:0.8;
+}
+
+.controls{
+    display:flex;
+    gap:15px;
+    align-items:center;
+}
+
+.zoom-buttons button{
+    background:#d4af37;
+    color:#000;
+    border:none;
+    padding:10px 20px;
+    font-weight:600;
+    cursor:pointer;
+    font-size:16px;
+    transition:all 0.3s ease;
+}
+
+.zoom-buttons button:hover{
+    background:#fff;
+}
+
+.zoom-level{
+    color:#d4af37;
+    font-weight:600;
+    min-width:60px;
+    text-align:center;
+}
+
+.reset-btn{
+    background:#666 !important;
+    color:#fff !important;
+}
+
+.reset-btn:hover{
+    background:#888 !important;
+}
+
+/* Container */
+.menu-container{
+    width:100vw;
+    height:calc(100vh - 60px);
+    overflow:hidden;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:0;
+    position:relative;
+}
+
+.menu-wrapper{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+}
+
+#menuImage{
+    max-width:100%;
+    height:auto;
+    cursor:grab;
+    user-select:none;
+    border-radius:0;
+    box-shadow:0 20px 60px rgba(0,0,0,0.5);
+    transition:none;
+    transform-origin:center center;
+}
+
+#menuImage:active{
+    cursor:grabbing;
+}
+
+/* Mobile */
+@media(max-width:768px){
+    .brand h1{
+        font-size:20px;
+        letter-spacing:3px;
+    }
+
+    .brand-logo{
+        width:40px;
+        height:40px;
+    }
+
+    .brand .subtitle{
+        font-size:10px;
+        letter-spacing:1px;
+    }
+
+    .controls{
+        gap:8px;
+    }
+
+    .zoom-buttons button{
+        padding:8px 12px;
+        font-size:13px;
+    }
+
+    .zoom-level{
+        min-width:50px;
+        font-size:12px;
+    }
+
+    .menu-container{
+        height:calc(100vh - 50px);
+    }
+
+    header{
+        padding:10px 12px;
+    }
+}
+
+@media(max-width:480px){
+    header{
+        padding:8px 10px;
+    }
+
+    .header-content{
+        flex-direction:column;
+        gap:8px;
+    }
+
+    .brand h1{
+        font-size:18px;
+        letter-spacing:2px;
+    }
+
+    .brand{
+        gap:10px;
+    }
+
+    .brand-logo{
+        width:34px;
+        height:34px;
+    }
+
+    .brand .subtitle{
+        font-size:9px;
+        letter-spacing:1px;
+    }
+
+    .controls{
+        width:100%;
+        gap:5px;
+        justify-content:center;
+    }
+
+    .zoom-buttons{
+        display:flex;
+        gap:5px;
+    }
+
+    .zoom-buttons button{
+        padding:6px 10px;
+        font-size:11px;
+        min-width:30px;
+    }
+
+    .zoom-level{
+        min-width:45px;
+        font-size:11px;
+    }
+
+    .menu-container{
+        height:calc(100vh - 70px);
+        padding:0;
+    }
+
+    #menuImage{
+        box-shadow:0 10px 30px rgba(0,0,0,0.5);
+    }
+}
+
+</style>
 </head>
 
 <body>
 
-<img src="menu.png" alt="Menu AU 114">
+<!-- Header -->
+<header>
+    <div class="header-content">
+        <div class="brand">
+            <img class="brand-logo" src="logo.png" alt="Logo AU 114">
+            <h1>AU 114</h1>
+            <p class="subtitle">Coffee & Food Premium</p>
+        </div>
+        <div class="controls">
+            <div class="zoom-buttons">
+                <button onclick="zoomOut()">−</button>
+                <button onclick="resetZoom()" class="reset-btn">Reset</button>
+                <button onclick="zoomIn()">+</button>
+            </div>
+            <div class="zoom-level" id="zoomLevel">100%</div>
+        </div>
+    </div>
+</header>
+
+<!-- Menu Container -->
+<div class="menu-container" id="menuContainer">
+    <div class="menu-wrapper">
+        <img id="menuImage" src="menu.png" alt="Menu AU 114">
+    </div>
+</div>
+
+<script>
+let currentZoom = 100;
+const minZoom = 50;
+const maxZoom = 500;
+const zoomStep = 10;
+
+let offsetX = 0;
+let offsetY = 0;
+
+const menuImage = document.getElementById('menuImage');
+const zoomLevel = document.getElementById('zoomLevel');
+const menuContainer = document.getElementById('menuContainer');
+
+function updateZoom(percent) {
+    currentZoom = Math.max(minZoom, Math.min(maxZoom, percent));
+    updateTransform();
+    zoomLevel.textContent = currentZoom + '%';
+}
+
+function updateTransform() {
+    menuImage.style.transform = `scale(${currentZoom / 100}) translate(${offsetX}px, ${offsetY}px)`;
+}
+
+function zoomIn() {
+    updateZoom(currentZoom + zoomStep);
+}
+
+function zoomOut() {
+    updateZoom(currentZoom - zoomStep);
+}
+
+function resetZoom() {
+    updateZoom(100);
+    offsetX = 0;
+    offsetY = 0;
+    updateTransform();
+}
+
+// Zoom avec scroll
+menuContainer.addEventListener('wheel', function(e) {
+    e.preventDefault();
+    if (e.deltaY < 0) {
+        zoomIn();
+    } else {
+        zoomOut();
+    }
+}, { passive: false });
+
+// Drag pour déplacer
+let isDragging = false;
+let startX, startY, startOffsetX, startOffsetY;
+
+menuImage.addEventListener('mousedown', (e) => {
+    if (currentZoom <= 100) return; // Pas de drag si zoom = 100%
+    
+    isDragging = true;
+    startX = e.pageX;
+    startY = e.pageY;
+    startOffsetX = offsetX;
+    startOffsetY = offsetY;
+    menuImage.style.cursor = 'grabbing';
+});
+
+document.addEventListener('mouseleave', () => {
+    isDragging = false;
+    menuImage.style.cursor = 'grab';
+});
+
+document.addEventListener('mouseup', () => {
+    isDragging = false;
+    menuImage.style.cursor = 'grab';
+});
+
+document.addEventListener('mousemove', (e) => {
+    if (!isDragging) return;
+    e.preventDefault();
+    
+    const deltaX = (e.pageX - startX) / (currentZoom / 100);
+    const deltaY = (e.pageY - startY) / (currentZoom / 100);
+    
+    offsetX = startOffsetX + deltaX;
+    offsetY = startOffsetY + deltaY;
+    
+    updateTransform();
+});
+
+// Touch support
+let touchStartX, touchStartY;
+let startTouchOffsetX, startTouchOffsetY;
+let isTouchDragging = false;
+
+menuImage.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 1 && currentZoom > 100) {
+        isTouchDragging = true;
+        touchStartX = e.touches[0].clientX;
+        touchStartY = e.touches[0].clientY;
+        startTouchOffsetX = offsetX;
+        startTouchOffsetY = offsetY;
+    }
+}, { passive: true });
+
+menuImage.addEventListener('touchmove', (e) => {
+    if (isTouchDragging && e.touches.length === 1) {
+        const x = e.touches[0].clientX;
+        const y = e.touches[0].clientY;
+        
+        const deltaX = (x - touchStartX) / (currentZoom / 100);
+        const deltaY = (y - touchStartY) / (currentZoom / 100);
+        
+        offsetX = startTouchOffsetX + deltaX;
+        offsetY = startTouchOffsetY + deltaY;
+        
+        updateTransform();
+    }
+}, { passive: true });
+
+menuImage.addEventListener('touchend', () => {
+    isTouchDragging = false;
+    touchStartX = null;
+}, { passive: true });
+
+// Pinch zoom (mobile) - comme Google Maps
+let lastDistance = 0;
+let pinchStartZoom = 0;
+
+function getDistance(touch1, touch2) {
+    return Math.hypot(
+        touch1.clientX - touch2.clientX,
+        touch1.clientY - touch2.clientY
+    );
+}
+
+menuContainer.addEventListener('touchstart', (e) => {
+    if (e.touches.length === 2) {
+        lastDistance = getDistance(e.touches[0], e.touches[1]);
+        pinchStartZoom = currentZoom;
+    }
+}, { passive: true });
+
+menuContainer.addEventListener('touchmove', (e) => {
+    if (e.touches.length === 2) {
+        const currentDistance = getDistance(e.touches[0], e.touches[1]);
+        
+        if (lastDistance > 0) {
+            const scale = currentDistance / lastDistance;
+            const newZoom = pinchStartZoom * scale;
+            
+            updateZoom(Math.round(newZoom));
+        }
+    }
+}, { passive: true });
+
+menuContainer.addEventListener('touchend', (e) => {
+    if (e.touches.length < 2) {
+        lastDistance = 0;
+        pinchStartZoom = 0;
+    }
+}, { passive: true });
+</script>
 
 </body>
 </html>
